@@ -535,11 +535,11 @@ a {
 }
 
 .pf-window-code {
-    top: 19px;
-    right: -14px;
+    top: -34px;
+    right: -24px;
     width: 245px;
     padding: 0 14px 15px;
-    z-index: 0;
+    z-index: 2;
     animation: pf-float 7s ease-in-out infinite;
 }
 
@@ -592,14 +592,14 @@ a {
 }
 
 .pf-window-status {
-    left: -8px;
-    bottom: 40px;
+    right: -18px;
+    bottom: 24px;
     display: flex;
     align-items: center;
     gap: 11px;
     min-width: 190px;
     padding: 12px 13px;
-    z-index: 0;
+    z-index: 2;
     animation: pf-float 8s ease-in-out -2.5s infinite;
 }
 
@@ -1335,12 +1335,13 @@ a {
     }
 
     .pf-window-code {
+        top: -26px;
         right: -5px;
         width: 215px;
     }
 
     .pf-window-status {
-        left: -2px;
+        right: -2px;
     }
 
     .pf-grid {
@@ -1411,14 +1412,14 @@ a {
     }
 
     .pf-window-code {
-        top: 8px;
+        top: -28px;
         right: 0;
         width: 203px;
     }
 
     .pf-window-status {
-        left: 0;
-        bottom: 19px;
+        right: 0;
+        bottom: -3px;
         min-width: 175px;
     }
 
