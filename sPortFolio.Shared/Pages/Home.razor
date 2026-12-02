@@ -1,0 +1,230 @@
+﻿@page "/"
+
+<PageTitle>Facundo Diaz Vega | Portfolio</PageTitle>
+
+<div class="pf-container">
+    <nav class="pf-nav" aria-label="Navegación principal">
+        <a class="pf-brand" href="#inicio" aria-label="Facundo Diaz Vega, inicio">
+            <span class="pf-brand-mark">F</span>
+            <span>facundo<span class="pf-brand-accent">.dev</span></span>
+        </a>
+        <div class="pf-nav-links">
+            <a href="#proyectos">Proyectos</a>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="https://github.com/iYoFacuS4" target="_blank" rel="noopener noreferrer">GitHub <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+    </nav>
+
+    <header class="pf-hero" id="inicio">
+        <div class="pf-hero-content">
+            <div class="pf-hero-text">
+                <div class="pf-badge-top"><span class="pf-status-dot"></span> DESARROLLADOR .NET & MULTIPLATAFORMA</div>
+                <h1>Facundo Leonel<br /><span>Diaz Vega.</span></h1>
+                <p class="pf-hero-statement">Software que resuelve<br />problemas <span>reales.</span></p>
+                <p class="pf-location">
+                    <i class="bi bi-geo-alt"></i> San Miguel de Tucumán, Argentina · Recibido en TUP (UTN-FRT)
+                </p>
+                <p class="pf-bio">
+                    Especializado en el desarrollo de aplicaciones multiplataforma con <strong>C#</strong>, <strong>.NET MAUI</strong> y <strong>Blazor</strong>. 
+                    Enfocado en arquitecturas offline-first y soluciones escalables con sincronización en la nube.
+                </p>
+                <div class="pf-links">
+                    <a href="https://github.com/iYoFacuS4" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                        <i class="bi bi-github"></i> Ver GitHub <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                    <a href="https://wa.me/543816442768"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="pf-whatsapp"
+                       aria-label="Contactame por WhatsApp al +54 381 644-2768">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                        <span><strong>Contactame</strong><small>+54 381 644-2768</small></span>
+                        <i class="bi bi-arrow-up-right pf-whatsapp-arrow" aria-hidden="true"></i>
+                    </a>
+                    <a href="#proyectos" class="btn-secondary">
+                        Explorar proyectos <i class="bi bi-arrow-down"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/facundo-díaz-vega-385606294/" target="_blank" rel="noopener noreferrer" class="pf-linkedin" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+            <div class="pf-hero-visual" aria-label="Perfil y tecnologías de Facundo">
+                <div class="pf-window pf-window-code" aria-hidden="true">
+                    <div class="pf-window-bar">
+                        <span class="pf-window-dots"><i></i><i></i><i></i></span>
+                        <span>stack.cs</span>
+                        <i class="bi bi-three-dots"></i>
+                    </div>
+                    <code><span>const</span> stack = [<b>".NET"</b>, <b>"C#"</b>, <b>"Blazor"</b>];</code>
+                </div>
+                <div class="pf-profile-orbit">
+                <img src="https://avatars.githubusercontent.com/u/211148387?v=4&size=400"
+                     alt="Foto de perfil actual de Facundo en GitHub"
+                     width="180"
+                     height="180"
+                     fetchpriority="high" />
+                </div>
+                <div class="pf-window pf-window-status">
+                    <span class="pf-window-status-icon"><i class="bi bi-check2"></i></span>
+                    <span><strong>Howards</strong><small>En producción</small></span>
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </div>
+                <span class="pf-visual-caption">DESARROLLO · TUCUMÁN, AR</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="pf-section" id="proyectos">
+        <div class="pf-section-heading">
+            <span class="pf-section-index">01 / TRABAJO SELECCIONADO</span>
+            <h2>Proyectos <span>destacados.</span></h2>
+            <p>Productos pensados para resolver necesidades concretas, del diseño a la puesta en marcha.</p>
+        </div>
+
+        <div class="pf-project-grid">
+            <article class="pf-card pf-card-featured">
+                <div class="pf-card-image pf-card-image-window">
+                    <div class="pf-screenshot-chrome" aria-hidden="true">
+                        <span class="pf-window-dots"><i></i><i></i><i></i></span>
+                        <span>HOWARDS / PUNTO DE VENTA</span>
+                        <i class="bi bi-arrows-angle-expand"></i>
+                    </div>
+                    <img class="pf-project-cover"
+                         src="_content/sPortFolio.Shared/images/1.png"
+                         alt="Pantalla de ventas y carrito del sistema Howards"
+                         loading="lazy" />
+                    <span class="pf-project-number">01</span>
+                </div>
+                <div class="pf-card-body">
+                    <div class="pf-card-top">
+                        <div>
+                            <span class="pf-project-kicker">GASTRONOMÍA · SISTEMA DE GESTIÓN</span>
+                            <h3>Howards Music House</h3>
+                        </div>
+                        <span class="tag-status"><span class="pf-status-dot"></span> En producción</span>
+                    </div>
+                    <p>
+                        Una plataforma para el día a día del negocio: ventas, stock, mesas y control de caja. Funciona incluso sin conexión y sincroniza con la nube.
+                    </p>
+                    <div class="pf-tech">
+                        <span>.NET MAUI</span><span>SQLite</span><span>Firebase</span><span>QuestPDF</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="pf-card pf-card-secondary">
+                <div class="pf-card-image">
+                    <div class="pf-image-placeholder">
+                        <i class="bi bi-activity"></i>
+                        <span>FITNESS / GESTIÓN</span>
+                    </div>
+                    <span class="pf-project-number">02</span>
+                </div>
+                <div class="pf-card-body">
+                    <div class="pf-card-top">
+                        <div>
+                            <span class="pf-project-kicker">FITNESS · APLICACIÓN DE ESCRITORIO</span>
+                            <h3>Gestión para gimnasio</h3>
+                        </div>
+                        <span class="tag-status">Multiplataforma</span>
+                    </div>
+                    <p>
+                        Administración de socios y registros con almacenamiento local y una experiencia ágil para la operación diaria.
+                    </p>
+                    <div class="pf-tech">
+                        <span>C#</span><span>.NET MAUI</span><span>SQLite</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="pf-section pf-showcase" aria-labelledby="howards-gallery-title">
+        <div class="pf-showcase-heading">
+            <div>
+                <span class="pf-section-index">UNA MIRADA AL PRODUCTO</span>
+                <h2 id="howards-gallery-title">Cada pantalla, <span>un propósito.</span></h2>
+                <p>Un recorrido por las herramientas que conectan ventas, stock, mesas y control de caja.</p>
+            </div>
+            <span class="pf-showcase-count"><i class="bi bi-window-stack"></i> 12 VISTAS</span>
+        </div>
+
+        <div class="pf-gallery">
+            @foreach (var screenshot in HowardsScreenshots)
+            {
+                <a class="pf-gallery-item"
+                   href="@($"_content/sPortFolio.Shared/images/{screenshot.FileName}")"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Abrir captura de pantalla: @screenshot.Description"
+                   title="@screenshot.Description">
+                    <span class="pf-gallery-chrome" aria-hidden="true">
+                        <span class="pf-window-dots"><i></i><i></i><i></i></span>
+                        <span>howards.app</span>
+                        <i class="bi bi-arrows-angle-expand"></i>
+                    </span>
+                    <img src="@($"_content/sPortFolio.Shared/images/{screenshot.FileName}")"
+                         alt="@screenshot.Description"
+                         loading="lazy" />
+                    <span class="pf-gallery-caption">
+                        <span>@screenshot.Description</span>
+                        <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                    </span>
+                </a>
+            }
+        </div>
+    </section>
+
+    <section class="pf-section" id="sobre-mi">
+        <div class="pf-section-heading">
+            <span class="pf-section-index">02 / HERRAMIENTAS</span>
+            <h2>Mi stack <span>de trabajo.</span></h2>
+            <p>Una base sólida para construir, conectar y mantener software útil.</p>
+        </div>
+        <div class="pf-grid">
+            <div class="pf-box">
+                <h4>Desarrollo</h4>
+                <p>C#, .NET MAUI, Blazor, React, JavaScript, XAML, POO, MVVM</p>
+            </div>
+            <div class="pf-box">
+                <h4>Datos & Cloud</h4>
+                <p>SQLite, MySQL, Firebase Firestore</p>
+            </div>
+            <div class="pf-box">
+                <h4>Herramientas</h4>
+                <p>JetBrains Rider, Visual Studio, Git, GitHub</p>
+            </div>
+            <div class="pf-box">
+                <h4>Soporte IT</h4>
+                <p>Diagnóstico, armado y optimización de PC, sistemas operativos y atención al cliente</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pf-footer">
+        <a class="pf-brand" href="#inicio"><span class="pf-brand-mark">F</span><span>facundo<span class="pf-brand-accent">.dev</span></span></a>
+        <p>&copy; @DateTime.Now.Year Facundo Diaz Vega <span>·</span> Hecho con código y café en Tucumán.</p>
+        <a href="#inicio" class="pf-back-top">VOLVER ARRIBA <i class="bi bi-arrow-up"></i></a>
+    </footer>
+</div>
+
+@code {
+    private static readonly ProjectScreenshot[] HowardsScreenshots =
+    [
+        new("1.png", "Ventas y carrito de compras"),
+        new("2.png", "Gestión del catálogo de productos"),
+        new("3.png", "Administración del personal"),
+        new("4.png", "Historial de ventas y filtros"),
+        new("5.png", "Gestión de jornadas"),
+        new("6.png", "Cierre y resumen de jornada"),
+        new("7.png", "Dashboard con métricas del negocio"),
+        new("8.png", "Balance de ventas por categoría"),
+        new("9.png", "Exportación de reportes"),
+        new("10.png", "Asignación de mesas"),
+        new("11.png", "Mapa visual de mesas"),
+        new("12.png", "Detalle de consumo por mesa")
+    ];
+
+    private sealed record ProjectScreenshot(string FileName, string Description);
+}

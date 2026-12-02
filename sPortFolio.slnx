@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="sPortFolio.Shared/sPortFolio.Shared.csproj" />
+  <Project Path="sPortFolio.Web/sPortFolio.Web.csproj" />
+  <Project Path="sPortFolio/sPortFolio.csproj" />
+</Solution>
