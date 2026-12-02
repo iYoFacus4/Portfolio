@@ -59,6 +59,15 @@ html {
     scroll-padding-top: 28px;
 }
 
+.pf-loading {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    color: #c6baba;
+    font-family: Consolas, monospace;
+    font-size: 0.9rem;
+}
+
 a {
     color: inherit;
 }
