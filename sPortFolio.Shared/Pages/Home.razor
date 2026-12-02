@@ -59,11 +59,11 @@
                     <code><span>const</span> stack = [<b>".NET"</b>, <b>"C#"</b>, <b>"Blazor"</b>];</code>
                 </div>
                 <div class="pf-profile-orbit">
-                <img src="https://avatars.githubusercontent.com/u/211148387?v=4&size=400"
-                     alt="Foto de perfil actual de Facundo en GitHub"
-                     width="180"
-                     height="180"
-                     fetchpriority="high" />
+                    <img src="https://avatars.githubusercontent.com/u/211148387?v=4&size=400"
+                         alt="Foto de perfil actual de Facundo en GitHub"
+                         width="180"
+                         height="180"
+                         fetchpriority="high" />
                 </div>
                 <div class="pf-window pf-window-status">
                     <span class="pf-window-status-icon"><i class="bi bi-check2"></i></span>
@@ -150,13 +150,12 @@
             <span class="pf-showcase-count"><i class="bi bi-window-stack"></i> 12 VISTAS</span>
         </div>
 
-        <div class="pf-gallery">
-            @foreach (var screenshot in HowardsScreenshots)
+        <div class="pf-gallery" id="howards-screenshots" aria-live="polite">
+            @foreach (var screenshot in VisibleHowardsScreenshots)
             {
-                <a class="pf-gallery-item"
-                   href="@($"_content/sPortFolio.Shared/images/{screenshot.FileName}")"
-                   target="_blank"
-                   rel="noopener noreferrer"
+                <button type="button"
+                   class="pf-gallery-item"
+                   @onclick="() => OpenScreenshot(screenshot)"
                    aria-label="Abrir captura de pantalla: @screenshot.Description"
                    title="@screenshot.Description">
                     <span class="pf-gallery-chrome" aria-hidden="true">
@@ -171,10 +170,76 @@
                         <span>@screenshot.Description</span>
                         <i class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
                     </span>
-                </a>
+                </button>
             }
         </div>
+        <nav class="pf-gallery-pagination" aria-label="Paginación de capturas">
+            <button type="button"
+                    class="pf-gallery-page-button"
+                    aria-controls="howards-screenshots"
+                    @onclick="PreviousGalleryPage"
+                    disabled="@(CurrentGalleryPage == 1)">
+                <i class="bi bi-arrow-left"></i> Anterior
+            </button>
+            <span class="pf-gallery-page-status">PÁGINA <strong>@CurrentGalleryPage</strong> DE <strong>@TotalGalleryPages</strong></span>
+            <button type="button"
+                    class="pf-gallery-page-button"
+                    aria-controls="howards-screenshots"
+                    @onclick="NextGalleryPage"
+                    disabled="@(CurrentGalleryPage == TotalGalleryPages)">
+                Siguiente <i class="bi bi-arrow-right"></i>
+            </button>
+        </nav>
     </section>
+
+    @if (SelectedScreenshot is { } selectedScreenshot)
+    {
+        <div class="pf-lightbox"
+             role="dialog"
+             aria-modal="true"
+             aria-label="@selectedScreenshot.Description"
+             tabindex="-1"
+             @onclick="CloseScreenshot"
+             @onkeydown="HandleScreenshotKeyDown">
+            <div class="pf-lightbox-window" @onclick:stopPropagation="true">
+                <div class="pf-lightbox-bar">
+                <span class="pf-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="pf-lightbox-title">@selectedScreenshot.Description</span>
+                <span class="pf-lightbox-count">@(SelectedScreenshotIndex + 1) / @HowardsScreenshots.Length</span>
+                <button type="button"
+                        class="pf-lightbox-close"
+                        aria-label="Cerrar visor"
+                        title="Cerrar (Esc)"
+                        autofocus
+                        @onclick="CloseScreenshot">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+                </div>
+                <div class="pf-lightbox-content">
+                <button type="button"
+                        class="pf-lightbox-nav"
+                        aria-label="Imagen anterior"
+                        title="Anterior (←)"
+                        @onclick="PreviousScreenshot">
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                </button>
+                <img src="@($"_content/sPortFolio.Shared/images/{selectedScreenshot.FileName}")"
+                     alt="@selectedScreenshot.Description" />
+                <button type="button"
+                        class="pf-lightbox-nav"
+                        aria-label="Imagen siguiente"
+                        title="Siguiente (→)"
+                        @onclick="NextScreenshot">
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+                </div>
+                <div class="pf-lightbox-footer">
+                <span>HOWARDS / CAPTURAS DEL SISTEMA</span>
+                <span>← → PARA NAVEGAR · ESC PARA CERRAR</span>
+                </div>
+            </div>
+        </div>
+    }
 
     <section class="pf-section" id="sobre-mi">
         <div class="pf-section-heading">
@@ -225,6 +290,68 @@
         new("11.png", "Mapa visual de mesas"),
         new("12.png", "Detalle de consumo por mesa")
     ];
+
+    private const int ScreenshotsPerPage = 6;
+
+    private int CurrentGalleryPage { get; set; } = 1;
+    private int SelectedScreenshotIndex { get; set; } = -1;
+    private ProjectScreenshot? SelectedScreenshot =>
+        SelectedScreenshotIndex >= 0 ? HowardsScreenshots[SelectedScreenshotIndex] : null;
+    private int TotalGalleryPages => (int)Math.Ceiling(HowardsScreenshots.Length / (double)ScreenshotsPerPage);
+    private IEnumerable<ProjectScreenshot> VisibleHowardsScreenshots =>
+        HowardsScreenshots.Skip((CurrentGalleryPage - 1) * ScreenshotsPerPage).Take(ScreenshotsPerPage);
+
+    private void OpenScreenshot(ProjectScreenshot screenshot)
+    {
+        SelectedScreenshotIndex = Array.IndexOf(HowardsScreenshots, screenshot);
+    }
+
+    private void CloseScreenshot()
+    {
+        SelectedScreenshotIndex = -1;
+    }
+
+    private void PreviousScreenshot()
+    {
+        SelectedScreenshotIndex = (SelectedScreenshotIndex - 1 + HowardsScreenshots.Length) % HowardsScreenshots.Length;
+    }
+
+    private void NextScreenshot()
+    {
+        SelectedScreenshotIndex = (SelectedScreenshotIndex + 1) % HowardsScreenshots.Length;
+    }
+
+    private void HandleScreenshotKeyDown(KeyboardEventArgs args)
+    {
+        switch (args.Key)
+        {
+            case "Escape":
+                CloseScreenshot();
+                break;
+            case "ArrowLeft":
+                PreviousScreenshot();
+                break;
+            case "ArrowRight":
+                NextScreenshot();
+                break;
+        }
+    }
+
+    private void PreviousGalleryPage()
+    {
+        if (CurrentGalleryPage > 1)
+        {
+            CurrentGalleryPage--;
+        }
+    }
+
+    private void NextGalleryPage()
+    {
+        if (CurrentGalleryPage < TotalGalleryPages)
+        {
+            CurrentGalleryPage++;
+        }
+    }
 
     private sealed record ProjectScreenshot(string FileName, string Description);
 }
